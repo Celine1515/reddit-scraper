@@ -1,0 +1,59 @@
+# Reddit Scraper
+
+> The Reddit Scraper by Celine is a Reddit scraper on Apify that collects posts, comments, users and communities without a Reddit API key or login. It reads the public Arctic Shift archive, supports keyword search inside subreddits and can fetch exact date ranges beyond Reddit's usual listing limit.
+
+## Facts
+* Actor name: social_developer/reddit-scraper
+* Run it: https://apify.com/social_developer/reddit-scraper
+* MCP server: https://mcp.apify.com/?tools=social_developer/reddit-scraper
+* Pricing: It costs $3.00 per 1,000 results, plus the Apify platform usage of the run. A very small start fee also applies to each run.
+* Website: https://celine1515.github.io/reddit-scraper/
+* Documentation: https://github.com/Celine1515/reddit-scraper
+
+## Input
+* startUrls: Subreddit, post, user, share or search links.
+* searchTerms: Keywords to find. Every word in a term must appear.
+* withinCommunity: Subreddits to search, separated by commas.
+* autoCommunities: How many subreddits to pick automatically when none are given.
+* searchPosts: Include matching posts.
+* searchComments: Include matching comments. Slower than posts only.
+* searchCommunities: Also return matching subreddits.
+* searchSort: relevance, hot, top, new or comments.
+* postedAfter: A date or a relative value such as 1 day.
+* postedBefore: End of the date range.
+* commentedAfter: Keep only comments newer than this.
+* maxPostsCount: Limit per link or keyword. Default 5. Use 0 for no limit.
+* crawlCommentsPerPost: Fetch the comment thread of each post.
+* maxCommentsPerPost: Limit on comments per post. Use 0 for all.
+* includeNSFW: Include adult content. Off by default.
+* liveCounts: off, new or all. Refreshes vote and comment counts from Reddit.
+* useGoogleSearch: Find extra posts through Google. Billed separately by Apify.
+
+## Example input
+{"searchTerms": ["CRM recommendation"], "withinCommunity": "SaaS, startups", "searchSort": "new", "postedAfter": "7 days", "maxPostsCount": 50}
+
+## Output fields
+* dataType: Whether the row is a post, comment, community or user
+* title: Post title
+* body: Post or comment text
+* postUrl: Link to the post
+* communityName: Subreddit
+* authorName: Author
+* score: Score
+* upVotes: Upvotes
+* commentsCount: Number of comments
+* createdAt: When it was posted
+* scoreUpdatedAt: When the score was captured
+* searchTerm: Keyword that matched
+* depth: Reply depth for comments
+* parentId: Parent of a comment
+* membersCount: Members of a community
+* linkKarma: Post karma of a user
+* commentKarma: Comment karma of a user
+* wasDeletedLater: True if removed after it was archived
+
+## Limitations
+* Keyword search is scoped to communities and is not a full search of all Reddit by default.
+* Scores come from the archive unless live counts are turned on.
+* Private and banned communities are not available.
+* Comment searches can be slow when the archive is busy.
